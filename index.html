@@ -3,377 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كاي سيف | kaiSave — تخزينة قراند 6 GTA المهكرة (PS5)</title>
+  <title>كاي سيف | kaiSave</title>
   <style>
-    :root {
-      --bg-1: #2b0b57;
-      --bg-2: #15072b;
-      --bg-3: #080412;
-      --surface: #1b0c36;
-      --surface-2: #26104a;
-      --border-purple: rgba(192, 132, 252, 0.34);
-      --border-pink: rgba(244, 114, 182, 0.45);
-      --border-cyan: rgba(34, 211, 238, 0.55);
-      --text: #ffffff;
-      --muted: #d8b4fe;
-      --pink: #ec4899;
-      --pink-bright: #f472b6;
-      --purple: #9333ea;
-      --cyan: #22d3ee;
-      --gold: #facc15;
-      --wa-1: #22c55e;
-      --wa-2: #10b981;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(192, 38, 211, 0.42), transparent 52%),
-        radial-gradient(circle at 12% 18%, rgba(236, 72, 153, 0.25), transparent 45%),
-        radial-gradient(circle at 88% 25%, rgba(34, 211, 238, 0.16), transparent 45%),
-        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 45%, var(--bg-3) 100%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 18px 14px 42px;
-      line-height: 1.65;
+      margin: 0;
+      padding: 18px 14px 40px;
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: #16092e;
+      color: #ffffff;
+      line-height: 1.7;
     }
-
-    .page {
+    .box {
       max-width: 480px;
-      margin: 0 auto;
-      display: grid;
-      gap: 16px;
+      margin: 0 auto 16px;
+      padding: 18px;
+      border-radius: 20px;
+      background-color: #241047;
+      border: 1px solid #9333ea;
     }
-
-    /* الشريط العلوي */
-    .teaser-header {
-      background: linear-gradient(115deg, #581c87 0%, #86198f 55%, #9d174d 100%);
-      border: 1px solid var(--border-pink);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 14px 35px rgba(219, 39, 119, 0.22);
+    .banner {
+      background-color: #701a75;
+      border-color: #ec4899;
     }
-
-    .teaser-top {
+    .row {
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
     }
-
-    .teaser-title {
-      font-size: 16px;
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.45;
-    }
-
-    .teaser-badge {
-      background: linear-gradient(135deg, #ec4899, #db2777);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 14px;
-      text-align: center;
-      line-height: 1.3;
-      white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.4);
-    }
-
-    .preview-window {
-      margin-top: 12px;
-      text-align: left;
-      direction: ltr;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      color: var(--cyan);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    /* بطاقة الهوية والأزرار */
-    .panel {
-      background: rgba(20, 9, 41, 0.92);
-      border: 1px solid var(--border-purple);
-      border-radius: 24px;
-      padding: 20px 18px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
-    }
-
-    .brand-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .brand-titles {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .brand-ar {
-      font-size: 26px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .brand-en-pill {
-      background: rgba(147, 51, 234, 0.35);
-      border: 1px solid rgba(216, 180, 254, 0.45);
-      color: #f3e8ff;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 3px 11px;
-      border-radius: 999px;
-      direction: ltr;
-    }
-
-    .ks-ring {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      padding: 2px;
-      background: linear-gradient(135deg, #a855f7, #ec4899, #22d3ee);
-      box-shadow: 0 0 22px rgba(168, 85, 247, 0.55);
-      flex-shrink: 0;
-    }
-
-    .ks-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #140829;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 17px;
-      color: var(--cyan);
-      letter-spacing: 0.5px;
-    }
-
-    .brand-sub {
-      color: #e9d5ff;
-      font-size: 14px;
-      margin-bottom: 16px;
-    }
-
-    .dual-actions {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 10px;
-    }
-
-    .wa-cta {
-      background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
-      color: #042012;
-      text-decoration: none;
-      border-radius: 16px;
-      padding: 12px 10px;
-      font-weight: 900;
-      font-size: 14.5px;
-      line-height: 1.35;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .wa-cta:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-
-    .wa-phone {
-      direction: ltr;
-      font-size: 14px;
-      font-weight: 900;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .copy-teaser-btn {
-      background: #130926;
-      color: var(--cyan);
-      border: 1.5px solid var(--border-cyan);
-      border-radius: 16px;
-      padding: 12px 10px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 800;
-      line-height: 1.35;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-align: center;
-      box-shadow: inset 0 0 16px rgba(34, 211, 238, 0.12);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .copy-teaser-btn:hover {
-      background: #1c0d38;
-    }
-
-    /* البطاقة التشويقية الرئيسية */
-    .hero-card {
-      background: linear-gradient(180deg, rgba(59, 16, 108, 0.65) 0%, rgba(20, 9, 41, 0.96) 38%);
-      border: 1px solid rgba(217, 70, 239, 0.38);
-      border-radius: 26px;
-      padding: 20px 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-    }
-
-    .exclusive-pill {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: rgba(112, 26, 117, 0.35);
-      border: 1px solid rgba(244, 114, 182, 0.45);
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #fdf4ff;
-      margin-bottom: 18px;
-      text-align: center;
-    }
-
-    h1 {
+    .title-lg {
       font-size: 24px;
-      font-weight: 900;
-      line-height: 1.45;
-      color: #ffffff;
-      margin-bottom: 14px;
+      font-weight: bold;
+      margin: 0;
     }
-
-    .hero-copy {
-      color: #e9d5ff;
-      font-size: 14.5px;
-      margin-bottom: 18px;
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #a21caf;
+      font-size: 13px;
+      font-weight: bold;
     }
-
-    .hero-copy strong {
-      color: #ffffff;
-    }
-
-    .price-banner {
-      background: linear-gradient(135deg, rgba(120, 53, 15, 0.45), rgba(69, 26, 3, 0.55));
-      border: 1.5px solid rgba(250, 204, 21, 0.55);
-      border-radius: 16px;
-      padding: 13px 16px;
-      text-align: center;
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--gold);
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(250, 204, 21, 0.12);
-    }
-
-    .reveal-btn {
-      width: 100%;
-      background: linear-gradient(135deg, #6b21a8 0%, #4c1d95 100%);
-      border: 1.5px solid rgba(216, 180, 254, 0.48);
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 13px 16px;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 800;
-      cursor: pointer;
+    .ks {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #0f172a;
+      border: 2px solid #22d3ee;
+      color: #22d3ee;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 24px rgba(107, 33, 168, 0.35);
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .reveal-btn:hover {
-      filter: brightness(1.08);
-    }
-
-    .cards-drawer {
-      display: none;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .cards-drawer.show {
-      display: grid;
-    }
-
-    .spec-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(216, 180, 254, 0.25);
-      border-radius: 16px;
-      padding: 12px;
-      font-size: 13px;
-      color: #e9d5ff;
-    }
-
-    .spec-box strong {
-      display: block;
-      color: var(--cyan);
-      font-size: 13.5px;
-      margin-bottom: 4px;
-    }
-
-    /* شريط الرابط التشويقي السفلي */
-    .teaser-url-bar {
-      background: #0d071a;
-      border: 1px solid rgba(192, 132, 252, 0.28);
-      border-radius: 16px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .teaser-url-text {
-      direction: ltr;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      color: #c4b5fd;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .teaser-url-pill {
-      background: linear-gradient(135deg, #be185d, #9d174d);
-      border: 1px solid rgba(244, 114, 182, 0.5);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
+      font-weight: bold;
+      font-size: 16px;
       flex-shrink: 0;
     }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #140829;
-      color: var(--cyan);
-      border: 1px solid var(--border
+    p {
+      margin: 12px 0;
+      color: #f3e8ff;
+      font-size: 14px;
+    }
+    h1 {
+      margin: 12px 0;
+      font-size: 22px;
+      color: #ffffff;
+    }
+    .btn-wa {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      border-radius: 14px;
+      background-color: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .btn-sec {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 14px;
+      background-color: #3b0764;
+      border: 1px solid #22
